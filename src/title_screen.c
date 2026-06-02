@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "config/quickstart.h"
 #include "quickstart.h"
+#include "debug_start_harness.h"
 #include "title_screen.h"
 #include "sprite.h"
 #include "gba/m4a_internal.h"
@@ -563,6 +564,12 @@ static void VBlankCB(void)
 
 void CB2_InitTitleScreen(void)
 {
+#if defined(DEBUG_START_HARNESS)
+    // Debug start harness: never show the title screen; boot straight to the rig.
+    // This is the single funnel every entry path hits (intro end, main-menu B, etc.).
+    SetMainCallback2(CB2_DebugStartHarness);
+    return;
+#endif
     if (IS_FRLG)
     {
         CB2_InitTitleScreenFrlg();

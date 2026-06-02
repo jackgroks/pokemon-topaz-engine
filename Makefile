@@ -157,6 +157,11 @@ else
 O_LEVEL ?= 2
 endif
 CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(GAME_VERSION) -std=gnu17
+# Topaz debug start harness (feat/debug-start-harness): `make ... DEBUG_HARNESS=1`
+# boots straight onto the Debug Arena. Off by default -> a normal build is unaffected.
+ifeq ($(DEBUG_HARNESS),1)
+	override CPPFLAGS += -DDEBUG_START_HARNESS
+endif
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE
 	ifeq ($(USE_LTO_ON_RELEASE),1)

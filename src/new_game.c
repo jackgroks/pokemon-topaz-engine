@@ -211,7 +211,13 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
+#if defined(DEBUG_START_HARNESS)
+    // Debug start harness: land on the Debug Arena instead of the new-game truck.
+    SetWarpDestination(MAP_GROUP(MAP_DEBUG_ARENA), MAP_NUM(MAP_DEBUG_ARENA), WARP_ID_NONE, 6, 15);
+    WarpIntoMap();
+#else
     WarpToTruck();
+#endif
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     else
