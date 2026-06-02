@@ -1105,6 +1105,12 @@ static u8 SetUpCopyrightScreen(void)
     case COPYRIGHT_START_INTRO:
         if (UpdatePaletteFade())
             break;
+#if defined(DEBUG_START_HARNESS)
+        // Debug start harness: skip the intro animation. CB2_InitTitleScreen then
+        // redirects straight to the harness boot callback (no title screen shown).
+        SetMainCallback2(CB2_InitTitleScreen);
+        return 0;
+#endif
 #if EXPANSION_INTRO == TRUE
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);

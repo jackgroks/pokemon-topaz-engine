@@ -1915,10 +1915,16 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
+#if defined(DEBUG_START_HARNESS)
+    // Debug start harness: land on the Debug Arena via a plain warp-in fade rather
+    // than the truck-exit sequence (there is no truck on the debug map).
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+#else
     if (IS_FRLG)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
+#endif
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
