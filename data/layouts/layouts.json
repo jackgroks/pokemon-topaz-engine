@@ -607,6 +607,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_HELLO_WORLD",
+      "name": "HelloWorld_Layout",
+      "width": 12,
+      "height": 30,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/HelloWorld/border.bin",
+      "blockdata_filepath": "data/layouts/HelloWorld/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F",
       "name": "LittlerootTown_BrendansHouse_2F_Layout",
       "width": 9,

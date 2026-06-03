@@ -216,7 +216,11 @@ void NewGameInitData(void)
     SetWarpDestination(MAP_GROUP(MAP_DEBUG_ARENA), MAP_NUM(MAP_DEBUG_ARENA), WARP_ID_NONE, 6, 15);
     WarpIntoMap();
 #else
-    WarpToTruck();
+    // Topaz teardown: the default (non-harness) New Game skips the Birch/naming/truck
+    // intro and lands directly on MAP_HELLO_WORLD (the truck no longer exists in the
+    // new-game flow). The skip-intro identity stamp happens in src/main_menu.c.
+    SetWarpDestination(MAP_GROUP(MAP_HELLO_WORLD), MAP_NUM(MAP_HELLO_WORLD), WARP_ID_NONE, 6, 15);
+    WarpIntoMap();
 #endif
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);

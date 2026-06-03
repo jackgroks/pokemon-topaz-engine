@@ -599,6 +599,7 @@ gStdScripts_End::
 	.include "data/maps/Route119_House/scripts.inc"
 	.include "data/maps/Route124_DivingTreasureHuntersHouse/scripts.inc"
 	.include "data/maps/DebugArena/scripts.inc"
+	.include "data/maps/HelloWorld/scripts.inc"
 
 .if IS_FRLG
 

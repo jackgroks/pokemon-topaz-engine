@@ -1920,10 +1920,10 @@ void CB2_NewGame(void)
     // than the truck-exit sequence (there is no truck on the debug map).
     gFieldCallback = FieldCB_WarpExitFadeFromBlack;
 #else
-    if (IS_FRLG)
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    else
-        gFieldCallback = ExecuteTruckSequence;
+    // Topaz teardown: the default non-harness New Game skips the truck intro and
+    // warps onto MAP_HELLO_WORLD, so use a plain warp-in fade rather than the
+    // truck-exit sequence. (FRLG already used the plain fade.)
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
 #endif
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);

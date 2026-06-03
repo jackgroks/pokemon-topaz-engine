@@ -429,6 +429,11 @@ static const u16 sMainMenuTextPal[] = INCGFX_U16("graphics/interface/main_menu_t
 static const u8 sTextColor_Headers[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
 static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3};
 
+// Topaz teardown: default identity stamped onto a skip-intro New Game (see the
+// ACTION_NEW_GAME case in Task_HandleMainMenuAPressed). A real naming/start screen
+// is deferred to later work.
+static const u8 sText_TopazDefaultPlayerName[] = _("TOPAZ");
+
 static const struct BgTemplate sMainMenuBgTemplates[] = {
     {
         .bg = 0,
@@ -1091,8 +1096,20 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
 
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
-            gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
-            break;
+            // Topaz teardown: the default New Game skips the entire Birch/naming/truck
+            // intro. Instead of advancing to Task_NewGameBirchSpeech_Init we stamp a
+            // default identity and hand straight to CB2_NewGame, mirroring the debug
+            // harness's CB2_DebugStartHarness. CB2_NewGame -> NewGameInitData zeroes the
+            // party and (in the non-harness path) warps onto MAP_HELLO_WORLD.
+            DestroyTask(taskId);
+            FreeAllWindowBuffers();
+            gSaveBlock2Ptr->playerGender = MALE;
+            StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sText_TopazDefaultPlayerName);
+            ResetSpriteData();
+            FreeAllSpritePalettes();
+            ResetTasks();
+            SetMainCallback2(CB2_NewGame);
+            return;
         case ACTION_CONTINUE:
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
