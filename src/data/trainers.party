@@ -16938,7 +16938,7 @@ Name: FOE-HA
 Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
-Music: Aqua/Magma
+Music: Aqua
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint
 Multi Party: Half
@@ -16972,7 +16972,7 @@ Name: FOE-HB
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
-Music: Aqua/Magma
+Music: Magma
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint
 Multi Party: Half
@@ -17006,7 +17006,7 @@ Name: FOE-FA
 Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
-Music: Aqua/Magma
+Music: Aqua
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint
 Multi Party: Full
@@ -17064,7 +17064,7 @@ Name: FOE-FB
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
-Music: Aqua/Magma
+Music: Magma
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint
 Multi Party: Full
