@@ -8,6 +8,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "contest.h"
 #include "data.h"
@@ -71,12 +72,14 @@
 #include "window.h"
 #include "constants/battle.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_partner.h"
 #include "constants/field_effects.h"
 #include "constants/field_move.h"
 #include "constants/form_change_types.h"
 #include "constants/item_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -7526,12 +7529,27 @@ static bool8 TrySwitchInPokemon(void)
     GetPartyAndSlotFromPartyMenuId(slot, &party, &partySlot);
     battlePartyId = GetPartyIdFromBattleSlot(slot);
 
-    // In a 6v6 multi battle, slots 1, 4, and 5 are the partner's Pokémon
-    if (IsMultiBattle() == TRUE && (slot == 1 || slot == 4 || slot == 5) && !AreMultiPartiesFullTeams())
+    // Half-teams multi battle: party ids >= MULTI_PARTY_SIZE are the partner's mons.
+    // Vanilla rejects switching to them because only the player at slot 0 opens this
+    // menu. With a player-controlled partner the human also opens it from slot 2, so
+    // the restriction inverts based on which battler opened the menu. Key on party id,
+    // NOT displayed slot: BufferBattlePartyOrder re-orders the partner flank's display,
+    // so the displayed slot is not a reliable side indicator (RC lesson). Full-teams
+    // (12v12) keeps vanilla behavior — it skips this block entirely.
+    if (IsMultiBattle() == TRUE && !AreMultiPartiesFullTeams())
     {
-        StringCopy(gStringVar1, GetTrainerPartnerName());
-        StringExpandPlaceholders(gStringVar4, gText_CantSwitchWithAlly);
-        return FALSE;
+        bool8 isPartnerMon = (GetPartyIdFromBattleSlot(slot) >= MULTI_PARTY_SIZE);
+        bool8 menuOpenedByPartnerBattler =
+            IsPlayerControlledPartner(gPartnerTrainerId)
+            && (gBattlerInMenuId == GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
+        bool8 wrongSide = menuOpenedByPartnerBattler ? !isPartnerMon : isPartnerMon;
+
+        if (wrongSide)
+        {
+            StringCopy(gStringVar1, GetTrainerPartnerName());
+            StringExpandPlaceholders(gStringVar4, gText_CantSwitchWithAlly);
+            return FALSE;
+        }
     }
     if (GetMonData(&party[partySlot], MON_DATA_HP) == 0)
     {
