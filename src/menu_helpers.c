@@ -276,8 +276,8 @@ bool8 IsHoldingItemAllowed(enum Item itemId)
 {
     // e-Reader Enigma Berry can't be held in link areas
     if (itemId == ITEM_ENIGMA_BERRY_E_READER
-     && ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRADE_CENTER)
-       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRADE_CENTER))
+     && ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
        || InUnionRoom() == TRUE))
         return FALSE;
     else

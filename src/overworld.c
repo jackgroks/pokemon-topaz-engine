@@ -1153,24 +1153,24 @@ static bool16 ShouldLegendaryMusicPlayAtLocation(struct WarpData *warp)
     {
         switch (warp->mapNum)
         {
-        case MAP_NUM(MAP_LILYCOVE_CITY):
-        case MAP_NUM(MAP_MOSSDEEP_CITY):
-        case MAP_NUM(MAP_SOOTOPOLIS_CITY):
-        case MAP_NUM(MAP_EVER_GRANDE_CITY):
-        case MAP_NUM(MAP_ROUTE124):
-        case MAP_NUM(MAP_ROUTE125):
-        case MAP_NUM(MAP_ROUTE126):
-        case MAP_NUM(MAP_ROUTE127):
-        case MAP_NUM(MAP_ROUTE128):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
+        case MAP_NUM(MAP_UNDEFINED):
             return TRUE;
         default:
             if (VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 4)
                 return FALSE;
             switch (warp->mapNum)
             {
-            case MAP_NUM(MAP_ROUTE129):
-            case MAP_NUM(MAP_ROUTE130):
-            case MAP_NUM(MAP_ROUTE131):
+            case MAP_NUM(MAP_UNDEFINED):
+            case MAP_NUM(MAP_UNDEFINED):
+            case MAP_NUM(MAP_UNDEFINED):
                 return TRUE;
             }
         }
@@ -1182,9 +1182,9 @@ static bool16 NoMusicInSootopolisWithLegendaries(struct WarpData *warp)
 {
     if (VarGet(VAR_SKY_PILLAR_STATE) != 1)
         return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_SOOTOPOLIS_CITY))
+    else if (warp->mapGroup != MAP_GROUP(MAP_UNDEFINED))
         return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY))
+    else if (warp->mapNum == MAP_NUM(MAP_UNDEFINED))
         return TRUE;
     else
         return FALSE;
@@ -1194,10 +1194,10 @@ static bool16 IsInfiltratedWeatherInstitute(struct WarpData *warp)
 {
     if (VarGet(VAR_WEATHER_INSTITUTE_STATE))
         return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F))
+    else if (warp->mapGroup != MAP_GROUP(MAP_UNDEFINED))
         return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F)
-     || warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_2F))
+    else if (warp->mapNum == MAP_NUM(MAP_UNDEFINED)
+     || warp->mapNum == MAP_NUM(MAP_UNDEFINED))
         return TRUE;
     else
         return FALSE;
@@ -1209,10 +1209,10 @@ static bool16 IsInfiltratedSpaceCenter(struct WarpData *warp)
         return FALSE;
     else if (VarGet(VAR_MOSSDEEP_CITY_STATE) > 2)
         return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F))
+    else if (warp->mapGroup != MAP_GROUP(MAP_UNDEFINED))
         return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F)
-     || warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_2F))
+    else if (warp->mapNum == MAP_NUM(MAP_UNDEFINED)
+     || warp->mapNum == MAP_NUM(MAP_UNDEFINED))
         return TRUE;
     return FALSE;
 }
@@ -1236,8 +1236,8 @@ u16 GetCurrLocationDefaultMusic(void)
     u16 music;
 
     // Play the desert music only when the sandstorm is active on Route 111.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE111)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE111)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED)
      && GetSavedWeather() == WEATHER_SANDSTORM)
         return MUS_DESERT;
 
@@ -1264,8 +1264,8 @@ u16 GetWarpDestinationMusic(void)
     }
     else
     {
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
             return MUS_ROUTE110;
         else
             return MUS_ROUTE119;
@@ -1375,10 +1375,10 @@ void TryFadeOutOldMapMusic(void)
     {
         if (currentMusic == MUS_SURF
             && VarGet(VAR_SKY_PILLAR_STATE) == 2
-            && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
-            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
+            && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED)
+            && sWarpDestination.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+            && sWarpDestination.mapNum == MAP_NUM(MAP_UNDEFINED)
             && sWarpDestination.x == 29
             && sWarpDestination.y == 53)
             return;
@@ -1499,8 +1499,8 @@ void UpdateAmbientCry(s16 *state, u16 *delayCounter)
 
 static void ChooseAmbientCrySpecies(void)
 {
-    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE130)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE130))
+    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
      && !IsMirageIslandPresent())
     {
         // Only play water Pokémon cries on this route

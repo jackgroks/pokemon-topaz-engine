@@ -36,10 +36,9 @@ int GameClear(void)
 
     SetContinueGameWarpStatus();
 
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
-    else
-        SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
+    // Hoenn Littleroot player-house heal locations were removed in the gen3-story
+    // teardown; the post-HoF continue warp now targets the debug-harness arena.
+    SetContinueGameWarpToHealLocation(HEAL_LOCATION_DEBUG_ARENA);
 
     ribbonGet = FALSE;
 
