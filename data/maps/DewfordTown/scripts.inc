@@ -136,7 +136,7 @@ DewfordTown_EventScript_SailToPetalburg::
 	hideobjectat LOCALID_DEWFORD_BOAT, MAP_DEWFORD_TOWN
 	setvar VAR_BOARD_BRINEY_BOAT_STATE, 2
 	resetobjectsubpriority LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	warp MAP_ROUTE104_MR_BRINEYS_HOUSE, 5, 4
+	warp MAP_DEBUG_ARENA, 6, 15
 	copyvar VAR_BRINEY_LOCATION, VAR_0x8008
 	waitstate
 	release
