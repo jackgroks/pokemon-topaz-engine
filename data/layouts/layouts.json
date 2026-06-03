@@ -611,8 +611,8 @@
       "name": "HelloWorld_Layout",
       "width": 12,
       "height": 30,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
       "border_filepath": "data/layouts/HelloWorld/border.bin",
       "blockdata_filepath": "data/layouts/HelloWorld/map.bin",
       "layout_version": "emerald"
