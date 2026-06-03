@@ -16877,3 +16877,242 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_DEBUG_COOP_PLAYER ===
+Name: YOU
+Class: Pkmn Trainer 1
+Pic: Brendan
+Gender: Male
+Music: Male
+
+Pikachu
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Volt Switch
+- Iron Tail
+- Nuzzle
+
+Gyarados
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Earthquake
+- Dragon Dance
+
+Dragonite
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Earthquake
+- Fire Punch
+- Roost
+
+Alakazam
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Recover
+
+Arcanine
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Extreme Speed
+- Wild Charge
+- Crunch
+
+Tyranitar
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_DEBUG_COOP_OPP_HALF_A ===
+Name: FOE-HA
+Class: Team Aqua
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua/Magma
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint
+Multi Party: Half
+
+Mightyena
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Sucker Punch
+- Fire Fang
+- Protect
+
+Sharpedo
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Crobat
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Air Slash
+- Cross Poison
+- U-turn
+- Protect
+
+=== TRAINER_DEBUG_COOP_OPP_HALF_B ===
+Name: FOE-HB
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Aqua/Magma
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint
+Multi Party: Half
+
+Camerupt
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earth Power
+- Flamethrower
+- Rock Slide
+- Protect
+
+Houndoom
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Golem
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Rock Slide
+- Explosion
+- Protect
+
+=== TRAINER_DEBUG_COOP_OPP_FULL_A ===
+Name: FOE-FA
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua/Magma
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint
+Multi Party: Full
+
+Walrein
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Protect
+- Earthquake
+
+Crawdaunt
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crabhammer
+- Crunch
+- Aqua Jet
+- Protect
+
+Tentacruel
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Scald
+- Sludge Bomb
+- Ice Beam
+- Protect
+
+Gyarados
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Crunch
+- Earthquake
+- Protect
+
+Ludicolo
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Giga Drain
+- Ice Beam
+- Protect
+
+Milotic
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Recover
+- Protect
+
+=== TRAINER_DEBUG_COOP_OPP_FULL_B ===
+Name: FOE-FB
+Class: Team Magma
+Pic: Magma Grunt F
+Gender: Female
+Music: Aqua/Magma
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint
+Multi Party: Full
+
+Typhlosion
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Eruption
+- Flamethrower
+- Focus Blast
+- Protect
+
+Magcargo
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Earth Power
+- Rock Slide
+- Protect
+
+Donphan
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Rock Slide
+- Ice Shard
+- Protect
+
+Salazzle
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Sludge Wave
+- Protect
+- Nasty Plot
+
+Flygon
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Dragon Claw
+- Fire Punch
+- Protect
+
+Rhyperior
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Rock Wrecker
+- Megahorn
+- Protect
