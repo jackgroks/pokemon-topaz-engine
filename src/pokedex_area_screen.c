@@ -37,13 +37,14 @@
 //   have the species. These are circular sprites that flash twice. The positions of the sprites is
 //   determined by the data for the corresponding MAPSEC in gRegionMapEntries.
 
-// Only maps in the following map groups have their encounters considered for the area screen
-#define MAP_GROUP_TOWNS_AND_ROUTES MAP_GROUP(MAP_PETALBURG_CITY)
-#define MAP_GROUP_TOWNS_AND_ROUTES_FRLG MAP_GROUP(MAP_PALLET_TOWN)
-#define MAP_GROUP_DUNGEONS MAP_GROUP(MAP_METEOR_FALLS_1F_1R)
-#define MAP_GROUP_DUNGEONS_FRLG MAP_GROUP(MAP_VIRIDIAN_FOREST)
-#define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_SAFARI_ZONE_NORTHWEST)
-#define MAP_GROUP_SPECIAL_AREA_FRLG MAP_GROUP(MAP_NAVEL_ROCK_EXTERIOR_FRLG)
+// Only maps in the following map groups have their encounters considered for the area screen.
+// Topaz teardown: the Hoenn AND FRLG/Kanto map groups are now deleted, so these aliases
+// no longer map to a real group. They are repointed to distinct unused-group sentinels so
+// the (now dead) area-screen switch cases keep distinct labels without dangling map refs or
+// duplicate-case errors. The cases can never match a live map group.
+#define MAP_GROUP_TOWNS_AND_ROUTES_FRLG 0xF0
+#define MAP_GROUP_DUNGEONS_FRLG 0xF1
+#define MAP_GROUP_SPECIAL_AREA_FRLG 0xF2
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -157,7 +158,7 @@ static const mapsec_u16_t sMovingRegionMapSections[3] =
 
 static const u16 sFeebasData[][3] =
 {
-    {SPECIES_FEEBAS, MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119)},
+    {SPECIES_FEEBAS, MAP_GROUP(MAP_UNDEFINED), MAP_NUM(MAP_UNDEFINED)},
     {NUM_SPECIES}
 };
 
@@ -317,13 +318,10 @@ static void FindMapsWithMon(enum Species species)
         {
             switch (sFeebasData[i][1])
             {
-            case MAP_GROUP_TOWNS_AND_ROUTES:
             case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
                 SetAreaHasMon(sFeebasData[i][1], sFeebasData[i][2]);
                 break;
-            case MAP_GROUP_DUNGEONS:
             case MAP_GROUP_DUNGEONS_FRLG:
-            case MAP_GROUP_SPECIAL_AREA:
             case MAP_GROUP_SPECIAL_AREA_FRLG:
                 SetSpecialMapHasMon(sFeebasData[i][1], sFeebasData[i][2]);
                 break;
@@ -344,13 +342,10 @@ static void FindMapsWithMon(enum Species species)
         {
             switch (gWildMonHeaders[i].mapGroup)
             {
-            case MAP_GROUP_TOWNS_AND_ROUTES:
             case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
                 SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
-            case MAP_GROUP_DUNGEONS:
             case MAP_GROUP_DUNGEONS_FRLG:
-            case MAP_GROUP_SPECIAL_AREA:
             case MAP_GROUP_SPECIAL_AREA_FRLG:
                 SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;

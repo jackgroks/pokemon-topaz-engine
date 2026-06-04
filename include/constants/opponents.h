@@ -2,7 +2,9 @@
 #define GUARD_CONSTANTS_OPPONENTS_H
 
 #include "constants/battle_partner.h"
-#include "constants/opponents_frlg.h"
+// Topaz FRLG teardown: the unconditional FRLG-trainer include is dropped. Its
+// constants had no compiled consumer in the Emerald build (data/trainers_frlg.h
+// is #if IS_FRLG-gated in src/data.c), so the FRLG trainer data is deleted.
 
 #define TRAINER_NONE                          0
 #define TRAINER_SAWYER_1                      1
@@ -859,12 +861,17 @@
 #define TRAINER_LEAF                        852
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_DEBUG_COOP_PLAYER           855
+#define TRAINER_DEBUG_COOP_OPP_HALF_A       856
+#define TRAINER_DEBUG_COOP_OPP_HALF_B       857
+#define TRAINER_DEBUG_COOP_OPP_FULL_A       858
+#define TRAINER_DEBUG_COOP_OPP_FULL_B       859
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     855
+#define TRAINERS_COUNT_EMERALD     860
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
@@ -875,5 +882,9 @@
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
+
+// Topaz FRLG teardown: inert TRAINER_NONE placeholders for Kanto trainer IDs still
+// named by kept-but-dormant FRLG scripts (set_gym_trainers.inc / hall_of_fame_frlg.inc).
+#include "constants/opponents_frlg_stubs.h"
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

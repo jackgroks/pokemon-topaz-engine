@@ -72,6 +72,7 @@
 #include "constants/battle_setup.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -4089,7 +4090,16 @@ static void HandleTurnActionSelectionState(void)
             // fallthrough
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SIZE;
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI
+            // BATTLE_TYPE_MULTI normally short-circuits per-flank serialization because
+            // partner-AI auto-handles slot 2 with no UI contention. With a player-controlled
+            // partner, slot 0 and slot 2 are both human-driven and would race for the same
+            // action windows, so slot 0's prompt gets painted over. Suppress the MULTI
+            // fast-path for the player-side right flank so it falls back to the normal-doubles
+            // per-flank wait. AI opponents keep the fast-path.
+            if (((gBattleTypeFlags & BATTLE_TYPE_MULTI)
+                 && !(IsPlayerControlledPartner(gPartnerTrainerId)
+                      && IsOnPlayerSide(battler)
+                      && (position & BIT_FLANK) != B_FLANK_LEFT))
                 || (position & BIT_FLANK) == B_FLANK_LEFT
                 || gAbsentBattlerFlags & 1u << GetBattlerAtPosition(BATTLE_PARTNER(position))
                 || gBattleCommunication[GetBattlerAtPosition(BATTLE_PARTNER(position))] == STATE_WAIT_ACTION_CONFIRMED)

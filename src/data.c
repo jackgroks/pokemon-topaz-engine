@@ -229,11 +229,9 @@ const union AnimCmd *const gAnims_Trainer[] ={
 #if !TESTING
 const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 {
-#if IS_FRLG
-#include "data/trainers_frlg.h"
-#else
+// Topaz FRLG teardown: Emerald-only fork; the #if IS_FRLG branch that included
+// the deleted data/trainers_frlg.h is collapsed away.
 #include "data/trainers.h"
-#endif
 };
 #endif
 
