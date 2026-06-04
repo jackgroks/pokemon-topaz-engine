@@ -1271,3 +1271,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+@ Topaz teardown: inert placeholders for deleted-map symbols still named by dormant code (§5).
+	.include "data/text/dormant_stubs.inc"

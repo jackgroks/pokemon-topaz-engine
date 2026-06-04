@@ -1147,34 +1147,9 @@ static u8 UNUSED GetObjectEventLoadFlag(void)
 
 static bool16 ShouldLegendaryMusicPlayAtLocation(struct WarpData *warp)
 {
-    if (!FlagGet(FLAG_SYS_WEATHER_CTRL))
-        return FALSE;
-    if (warp->mapGroup == 0)
-    {
-        switch (warp->mapNum)
-        {
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-        case MAP_NUM(MAP_UNDEFINED):
-            return TRUE;
-        default:
-            if (VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 4)
-                return FALSE;
-            switch (warp->mapNum)
-            {
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-                return TRUE;
-            }
-        }
-    }
+    // Topaz teardown: the Hoenn legendary-weather music trigger maps (Sootopolis
+    // City / Marine Cave / Terra Cave routes) are deleted, so this never fires.
+    (void)warp;
     return FALSE;
 }
 

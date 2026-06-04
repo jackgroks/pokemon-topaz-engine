@@ -1851,58 +1851,17 @@ static const u16 sElevatorWindowTiles_Descending[ELEVATOR_WINDOW_HEIGHT][ELEVATO
 void SetDeptStoreFloor(void)
 {
     enum DeptStoreFloorNumber deptStoreFloor;
-    switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-    {
-    case MAP_NUM(MAP_UNDEFINED):
-        deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
-        break;
-    case MAP_NUM(MAP_UNDEFINED):
-        deptStoreFloor = DEPT_STORE_FLOORNUM_2F;
-        break;
-    case MAP_NUM(MAP_UNDEFINED):
-        deptStoreFloor = DEPT_STORE_FLOORNUM_3F;
-        break;
-    case MAP_NUM(MAP_UNDEFINED):
-        deptStoreFloor = DEPT_STORE_FLOORNUM_4F;
-        break;
-    case MAP_NUM(MAP_UNDEFINED):
-        deptStoreFloor = DEPT_STORE_FLOORNUM_5F;
-        break;
-    case MAP_NUM(MAP_UNDEFINED):
-        deptStoreFloor = DEPT_STORE_FLOORNUM_ROOFTOP;
-        break;
-    default:
-        deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
-        break;
-    }
+    // Topaz teardown: Lilycove Dept. Store maps deleted; the per-floor map
+    // lookup is dead. Collapse to the original default (1F).
+    deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
     VarSet(VAR_DEPT_STORE_FLOOR, deptStoreFloor);
 }
 
 u16 GetDeptStoreDefaultFloorChoice(void)
 {
+    // Topaz teardown: Lilycove Dept. Store maps deleted; the per-map default
+    // floor-choice lookup is dead. Always returns 0.
     sLilycoveDeptStore_DefaultFloorChoice = 0;
-
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_UNDEFINED))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_UNDEFINED):
-            sLilycoveDeptStore_DefaultFloorChoice = 0;
-            break;
-        case MAP_NUM(MAP_UNDEFINED):
-            sLilycoveDeptStore_DefaultFloorChoice = 1;
-            break;
-        case MAP_NUM(MAP_UNDEFINED):
-            sLilycoveDeptStore_DefaultFloorChoice = 2;
-            break;
-        case MAP_NUM(MAP_UNDEFINED):
-            sLilycoveDeptStore_DefaultFloorChoice = 3;
-            break;
-        case MAP_NUM(MAP_UNDEFINED):
-            sLilycoveDeptStore_DefaultFloorChoice = 4;
-            break;
-        }
-    }
 
     return sLilycoveDeptStore_DefaultFloorChoice;
 }
@@ -3601,36 +3560,8 @@ bool8 AbnormalWeatherHasExpired(void)
     if (++steps > 999)
     {
         VarSet(VAR_ABNORMAL_WEATHER_STEP_COUNTER, 0);
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED))
-        {
-            switch (gSaveBlock1Ptr->location.mapNum)
-            {
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-                VarSet(VAR_SHOULD_END_ABNORMAL_WEATHER, 1);
-                return FALSE;
-            default:
-                break;
-            }
-        }
-
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED))
-        {
-            switch (gSaveBlock1Ptr->location.mapNum)
-            {
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-            case MAP_NUM(MAP_UNDEFINED):
-                VarSet(VAR_SHOULD_END_ABNORMAL_WEATHER, 1);
-                return FALSE;
-            default:
-                break;
-            }
-        }
+        // Topaz teardown: Marine Cave / Terra Cave route maps deleted; the
+        // abnormal-weather end-trigger location switches are dead. Removed.
 
         if (gSaveBlock1Ptr->location.mapNum == sAbnormalWeatherMapNumbers[abnormalWeather - 1] &&
             gSaveBlock1Ptr->location.mapGroup == 0)
