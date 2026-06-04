@@ -883,4 +883,8 @@
 #endif
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
 
+// Topaz FRLG teardown: inert TRAINER_NONE placeholders for Kanto trainer IDs still
+// named by kept-but-dormant FRLG scripts (set_gym_trainers.inc / hall_of_fame_frlg.inc).
+#include "constants/opponents_frlg_stubs.h"
+
 #endif  // GUARD_CONSTANTS_OPPONENTS_H
