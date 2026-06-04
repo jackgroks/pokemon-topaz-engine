@@ -135,10 +135,10 @@ static void ClearFrontierRecord(void)
 
 static void WarpToTruck(void)
 {
-    if (IS_FRLG)
-        SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
-    else
-        SetWarpDestination(MAP_GROUP(MAP_UNDEFINED), MAP_NUM(MAP_UNDEFINED), WARP_ID_NONE, -1, -1);
+    // Topaz FRLG teardown: IS_FRLG == 0 (Emerald build), collapsed to the Emerald
+    // branch. The dropped FRLG branch named MAP_PALLET_TOWN_PLAYERS_HOUSE_2F, a
+    // deleted Kanto map.
+    SetWarpDestination(MAP_GROUP(MAP_UNDEFINED), MAP_NUM(MAP_UNDEFINED), WARP_ID_NONE, -1, -1);
     WarpIntoMap();
 }
 
@@ -222,10 +222,8 @@ void NewGameInitData(void)
     SetWarpDestination(MAP_GROUP(MAP_HELLO_WORLD), MAP_NUM(MAP_HELLO_WORLD), WARP_ID_NONE, 6, 15);
     WarpIntoMap();
 #endif
-    if (IS_FRLG)
-        RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
-    else
-        RunScriptImmediately(EventScript_ResetAllMapFlags);
+    // Topaz FRLG teardown: IS_FRLG == 0, collapsed to the Emerald branch.
+    RunScriptImmediately(EventScript_ResetAllMapFlags);
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
 #endif

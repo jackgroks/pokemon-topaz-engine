@@ -2,7 +2,9 @@
 #define GUARD_CONSTANTS_OPPONENTS_H
 
 #include "constants/battle_partner.h"
-#include "constants/opponents_frlg.h"
+// Topaz FRLG teardown: the unconditional FRLG-trainer include is dropped. Its
+// constants had no compiled consumer in the Emerald build (data/trainers_frlg.h
+// is #if IS_FRLG-gated in src/data.c), so the FRLG trainer data is deleted.
 
 #define TRAINER_NONE                          0
 #define TRAINER_SAWYER_1                      1
