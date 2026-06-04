@@ -7,11 +7,11 @@
 @ satisfies both script (msgbox/call) and C (extern const u8 X[]) consumers.
 @ Never reached at runtime. Regenerate: python tools/gen_dormant_stubs.py --symbols <ld-list>
 @
-@ 685 symbols: 617 text, 60 script, 8 movement.
+@ 1089 symbols: 651 text, 430 script, 8 movement.
 
 	.align 2
 
-@ ==== TEXT (617) ====
+@ ==== TEXT (651) ====
 BattleFrontier_BattlePike_Text_PathBlockedNoTurningBack::
 	.string "$"
 BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved::
@@ -1234,9 +1234,77 @@ PlayersHouse_2F_Text_ClockIsStopped::
 	.string "$"
 PlayersHouse_2F_Text_HowDoYouLikeYourRoom::
 	.string "$"
+PokemonMansion_Text_NotQuiteYet::
+	.string "$"
+PokemonMansion_Text_PressSecretSwitch::
+	.string "$"
+PokemonMansion_Text_WhoWouldnt::
+	.string "$"
 SootopolisCity_Gym_1F_Text_JuanDefeat::
 	.string "$"
 TrainerHill_Entrance_Text_ChallengeTime::
+	.string "$"
+TrainerTower_Lobby_Text_NeedTwoMonsForDouble::
+	.string "$"
+TrainerTower_Roof_Text_DoneItInRecordTime::
+	.string "$"
+TrainerTower_Roof_Text_IdLikeToSeeBetterTime::
+	.string "$"
+TrainerTower_Roof_Text_ImOwnerBattledPerfectly::
+	.string "$"
+TrainerTower_Roof_Text_ThisIsForYou::
+	.string "$"
+TrainerTower_Roof_Text_TookSweetTimeGettingHere::
+	.string "$"
+TrainerTower_Text_XMinYZSec::
+	.string "$"
+VermilionCity_Text_Seagallop7Departing::
+	.string "$"
+gControlsGuide_Text_AButton::
+	.string "$"
+gControlsGuide_Text_BButton::
+	.string "$"
+gControlsGuide_Text_DPad::
+	.string "$"
+gControlsGuide_Text_Intro::
+	.string "$"
+gControlsGuide_Text_LRButtons::
+	.string "$"
+gControlsGuide_Text_SelectButton::
+	.string "$"
+gControlsGuide_Text_StartButton::
+	.string "$"
+gOakSpeech_Text_AskPlayerGender::
+	.string "$"
+gOakSpeech_Text_ConfirmRivalName::
+	.string "$"
+gOakSpeech_Text_IStudyPokemon::
+	.string "$"
+gOakSpeech_Text_IsInhabitedFarAndWide::
+	.string "$"
+gOakSpeech_Text_LetsGo::
+	.string "$"
+gOakSpeech_Text_RememberRivalsName::
+	.string "$"
+gOakSpeech_Text_SoYourNameIsPlayer::
+	.string "$"
+gOakSpeech_Text_TellMeALittleAboutYourself::
+	.string "$"
+gOakSpeech_Text_ThisWorld::
+	.string "$"
+gOakSpeech_Text_WelcomeToTheWorld::
+	.string "$"
+gOakSpeech_Text_WhatWasHisName::
+	.string "$"
+gOakSpeech_Text_YourNameWhatIsIt::
+	.string "$"
+gOakSpeech_Text_YourRivalsNameWhatWasIt::
+	.string "$"
+gPikachuIntro_Text_Page1::
+	.string "$"
+gPikachuIntro_Text_Page2::
+	.string "$"
+gPikachuIntro_Text_Page3::
 	.string "$"
 gText_BattlePyramidConfirmRest::
 	.string "$"
@@ -1247,7 +1315,7 @@ gText_LinkStandby3::
 gText_YourPartnerHasRetired::
 	.string "$"
 
-@ ==== SCRIPTS (60) ====
+@ ==== SCRIPTS (430) ====
 BattleFrontier_BattlePike_EventScript_CloseCurtain::
 	end
 BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost::
@@ -1320,7 +1388,19 @@ BattlePyramid_TrainerBattle::
 	end
 BattlePyramid_WarpToNextFloor::
 	end
+CableClub_EventScript_DirectCornerAttendant_Frlg::
+	end
+CableClub_EventScript_ShowBattleRecords_Frlg::
+	end
+CableClub_EventScript_ShowWirelessCommunicationScreen_Frlg::
+	end
+CableClub_EventScript_UnionRoomAttendant_Frlg::
+	end
+CableClub_EventScript_WirelessClubAttendant_Frlg::
+	end
 DewfordTown_Hall_EventScript_Painting::
+	end
+EventScript_AfterWhiteOutHeal_Frlg::
 	end
 EventScript_ClosedSootopolisDoor::
 	end
@@ -1367,6 +1447,734 @@ RustboroCity_Gym_EventScript_RegisterRoxanne::
 SSTidalCorridor_EventScript_ReachedStepCount::
 	end
 SkyPillar_Outside_EventScript_ClosedDoor::
+	end
+Text_PlayedPokeFlute::
+	end
+Text_SnorlaxWokeUp::
+	end
+gFameCheckerFlavorTextOriginLocation_Agatha0::
+	end
+gFameCheckerFlavorTextOriginLocation_Agatha1::
+	end
+gFameCheckerFlavorTextOriginLocation_Agatha2::
+	end
+gFameCheckerFlavorTextOriginLocation_Agatha3::
+	end
+gFameCheckerFlavorTextOriginLocation_Agatha4::
+	end
+gFameCheckerFlavorTextOriginLocation_Agatha5::
+	end
+gFameCheckerFlavorTextOriginLocation_Bill0::
+	end
+gFameCheckerFlavorTextOriginLocation_Bill1::
+	end
+gFameCheckerFlavorTextOriginLocation_Bill2::
+	end
+gFameCheckerFlavorTextOriginLocation_Bill3::
+	end
+gFameCheckerFlavorTextOriginLocation_Bill4::
+	end
+gFameCheckerFlavorTextOriginLocation_Bill5::
+	end
+gFameCheckerFlavorTextOriginLocation_Blaine0::
+	end
+gFameCheckerFlavorTextOriginLocation_Blaine1::
+	end
+gFameCheckerFlavorTextOriginLocation_Blaine2::
+	end
+gFameCheckerFlavorTextOriginLocation_Blaine3::
+	end
+gFameCheckerFlavorTextOriginLocation_Blaine4::
+	end
+gFameCheckerFlavorTextOriginLocation_Blaine5::
+	end
+gFameCheckerFlavorTextOriginLocation_Brock0::
+	end
+gFameCheckerFlavorTextOriginLocation_Brock1::
+	end
+gFameCheckerFlavorTextOriginLocation_Brock2::
+	end
+gFameCheckerFlavorTextOriginLocation_Brock3::
+	end
+gFameCheckerFlavorTextOriginLocation_Brock4::
+	end
+gFameCheckerFlavorTextOriginLocation_Brock5::
+	end
+gFameCheckerFlavorTextOriginLocation_Bruno0::
+	end
+gFameCheckerFlavorTextOriginLocation_Bruno1::
+	end
+gFameCheckerFlavorTextOriginLocation_Bruno2::
+	end
+gFameCheckerFlavorTextOriginLocation_Bruno3::
+	end
+gFameCheckerFlavorTextOriginLocation_Bruno4::
+	end
+gFameCheckerFlavorTextOriginLocation_Bruno5::
+	end
+gFameCheckerFlavorTextOriginLocation_Daisy0::
+	end
+gFameCheckerFlavorTextOriginLocation_Daisy1::
+	end
+gFameCheckerFlavorTextOriginLocation_Daisy2::
+	end
+gFameCheckerFlavorTextOriginLocation_Daisy3::
+	end
+gFameCheckerFlavorTextOriginLocation_Daisy4::
+	end
+gFameCheckerFlavorTextOriginLocation_Daisy5::
+	end
+gFameCheckerFlavorTextOriginLocation_Erika0::
+	end
+gFameCheckerFlavorTextOriginLocation_Erika1::
+	end
+gFameCheckerFlavorTextOriginLocation_Erika2::
+	end
+gFameCheckerFlavorTextOriginLocation_Erika3::
+	end
+gFameCheckerFlavorTextOriginLocation_Erika4::
+	end
+gFameCheckerFlavorTextOriginLocation_Erika5::
+	end
+gFameCheckerFlavorTextOriginLocation_Giovanni0::
+	end
+gFameCheckerFlavorTextOriginLocation_Giovanni1::
+	end
+gFameCheckerFlavorTextOriginLocation_Giovanni2::
+	end
+gFameCheckerFlavorTextOriginLocation_Giovanni3::
+	end
+gFameCheckerFlavorTextOriginLocation_Giovanni4::
+	end
+gFameCheckerFlavorTextOriginLocation_Giovanni5::
+	end
+gFameCheckerFlavorTextOriginLocation_Koga0::
+	end
+gFameCheckerFlavorTextOriginLocation_Koga1::
+	end
+gFameCheckerFlavorTextOriginLocation_Koga2::
+	end
+gFameCheckerFlavorTextOriginLocation_Koga3::
+	end
+gFameCheckerFlavorTextOriginLocation_Koga4::
+	end
+gFameCheckerFlavorTextOriginLocation_Koga5::
+	end
+gFameCheckerFlavorTextOriginLocation_Lance0::
+	end
+gFameCheckerFlavorTextOriginLocation_Lance1::
+	end
+gFameCheckerFlavorTextOriginLocation_Lance2::
+	end
+gFameCheckerFlavorTextOriginLocation_Lance3::
+	end
+gFameCheckerFlavorTextOriginLocation_Lance4::
+	end
+gFameCheckerFlavorTextOriginLocation_Lance5::
+	end
+gFameCheckerFlavorTextOriginLocation_Lorelei0::
+	end
+gFameCheckerFlavorTextOriginLocation_Lorelei1::
+	end
+gFameCheckerFlavorTextOriginLocation_Lorelei2::
+	end
+gFameCheckerFlavorTextOriginLocation_Lorelei3::
+	end
+gFameCheckerFlavorTextOriginLocation_Lorelei4::
+	end
+gFameCheckerFlavorTextOriginLocation_Lorelei5::
+	end
+gFameCheckerFlavorTextOriginLocation_LtSurge0::
+	end
+gFameCheckerFlavorTextOriginLocation_LtSurge1::
+	end
+gFameCheckerFlavorTextOriginLocation_LtSurge2::
+	end
+gFameCheckerFlavorTextOriginLocation_LtSurge3::
+	end
+gFameCheckerFlavorTextOriginLocation_LtSurge4::
+	end
+gFameCheckerFlavorTextOriginLocation_LtSurge5::
+	end
+gFameCheckerFlavorTextOriginLocation_Misty0::
+	end
+gFameCheckerFlavorTextOriginLocation_Misty1::
+	end
+gFameCheckerFlavorTextOriginLocation_Misty2::
+	end
+gFameCheckerFlavorTextOriginLocation_Misty3::
+	end
+gFameCheckerFlavorTextOriginLocation_Misty4::
+	end
+gFameCheckerFlavorTextOriginLocation_Misty5::
+	end
+gFameCheckerFlavorTextOriginLocation_MrFuji0::
+	end
+gFameCheckerFlavorTextOriginLocation_MrFuji1::
+	end
+gFameCheckerFlavorTextOriginLocation_MrFuji2::
+	end
+gFameCheckerFlavorTextOriginLocation_MrFuji3::
+	end
+gFameCheckerFlavorTextOriginLocation_MrFuji4::
+	end
+gFameCheckerFlavorTextOriginLocation_MrFuji5::
+	end
+gFameCheckerFlavorTextOriginLocation_ProfOak0::
+	end
+gFameCheckerFlavorTextOriginLocation_ProfOak1::
+	end
+gFameCheckerFlavorTextOriginLocation_ProfOak2::
+	end
+gFameCheckerFlavorTextOriginLocation_ProfOak3::
+	end
+gFameCheckerFlavorTextOriginLocation_ProfOak4::
+	end
+gFameCheckerFlavorTextOriginLocation_ProfOak5::
+	end
+gFameCheckerFlavorTextOriginLocation_Sabrina0::
+	end
+gFameCheckerFlavorTextOriginLocation_Sabrina1::
+	end
+gFameCheckerFlavorTextOriginLocation_Sabrina2::
+	end
+gFameCheckerFlavorTextOriginLocation_Sabrina3::
+	end
+gFameCheckerFlavorTextOriginLocation_Sabrina4::
+	end
+gFameCheckerFlavorTextOriginLocation_Sabrina5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Agatha0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Agatha1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Agatha2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Agatha3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Agatha4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Agatha5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bill0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bill1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bill2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bill3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bill4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bill5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Blaine0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Blaine1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Blaine2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Blaine3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Blaine4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Blaine5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Brock0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Brock1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Brock2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Brock3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Brock4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Brock5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bruno0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bruno1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bruno2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bruno3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bruno4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Bruno5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Daisy0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Daisy1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Daisy2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Daisy3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Daisy4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Daisy5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Erika0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Erika1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Erika2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Erika3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Erika4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Erika5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Giovanni0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Giovanni1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Giovanni2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Giovanni3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Giovanni4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Giovanni5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Koga0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Koga1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Koga2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Koga3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Koga4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Koga5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lance0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lance1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lance2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lance3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lance4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lance5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lorelei0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lorelei1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lorelei2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lorelei3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lorelei4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Lorelei5::
+	end
+gFameCheckerFlavorTextOriginObjectName_LtSurge0::
+	end
+gFameCheckerFlavorTextOriginObjectName_LtSurge1::
+	end
+gFameCheckerFlavorTextOriginObjectName_LtSurge2::
+	end
+gFameCheckerFlavorTextOriginObjectName_LtSurge3::
+	end
+gFameCheckerFlavorTextOriginObjectName_LtSurge4::
+	end
+gFameCheckerFlavorTextOriginObjectName_LtSurge5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Misty0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Misty1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Misty2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Misty3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Misty4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Misty5::
+	end
+gFameCheckerFlavorTextOriginObjectName_MrFuji0::
+	end
+gFameCheckerFlavorTextOriginObjectName_MrFuji1::
+	end
+gFameCheckerFlavorTextOriginObjectName_MrFuji2::
+	end
+gFameCheckerFlavorTextOriginObjectName_MrFuji3::
+	end
+gFameCheckerFlavorTextOriginObjectName_MrFuji4::
+	end
+gFameCheckerFlavorTextOriginObjectName_MrFuji5::
+	end
+gFameCheckerFlavorTextOriginObjectName_ProfOak0::
+	end
+gFameCheckerFlavorTextOriginObjectName_ProfOak1::
+	end
+gFameCheckerFlavorTextOriginObjectName_ProfOak2::
+	end
+gFameCheckerFlavorTextOriginObjectName_ProfOak3::
+	end
+gFameCheckerFlavorTextOriginObjectName_ProfOak4::
+	end
+gFameCheckerFlavorTextOriginObjectName_ProfOak5::
+	end
+gFameCheckerFlavorTextOriginObjectName_Sabrina0::
+	end
+gFameCheckerFlavorTextOriginObjectName_Sabrina1::
+	end
+gFameCheckerFlavorTextOriginObjectName_Sabrina2::
+	end
+gFameCheckerFlavorTextOriginObjectName_Sabrina3::
+	end
+gFameCheckerFlavorTextOriginObjectName_Sabrina4::
+	end
+gFameCheckerFlavorTextOriginObjectName_Sabrina5::
+	end
+gFameCheckerFlavorText_Agatha0::
+	end
+gFameCheckerFlavorText_Agatha1::
+	end
+gFameCheckerFlavorText_Agatha2::
+	end
+gFameCheckerFlavorText_Agatha3::
+	end
+gFameCheckerFlavorText_Agatha4::
+	end
+gFameCheckerFlavorText_Agatha5::
+	end
+gFameCheckerFlavorText_Bill0::
+	end
+gFameCheckerFlavorText_Bill1::
+	end
+gFameCheckerFlavorText_Bill2::
+	end
+gFameCheckerFlavorText_Bill3::
+	end
+gFameCheckerFlavorText_Bill4::
+	end
+gFameCheckerFlavorText_Bill5::
+	end
+gFameCheckerFlavorText_Blaine0::
+	end
+gFameCheckerFlavorText_Blaine1::
+	end
+gFameCheckerFlavorText_Blaine2::
+	end
+gFameCheckerFlavorText_Blaine3::
+	end
+gFameCheckerFlavorText_Blaine4::
+	end
+gFameCheckerFlavorText_Blaine5::
+	end
+gFameCheckerFlavorText_Brock0::
+	end
+gFameCheckerFlavorText_Brock1::
+	end
+gFameCheckerFlavorText_Brock2::
+	end
+gFameCheckerFlavorText_Brock3::
+	end
+gFameCheckerFlavorText_Brock4::
+	end
+gFameCheckerFlavorText_Brock5::
+	end
+gFameCheckerFlavorText_Bruno0::
+	end
+gFameCheckerFlavorText_Bruno1::
+	end
+gFameCheckerFlavorText_Bruno2::
+	end
+gFameCheckerFlavorText_Bruno3::
+	end
+gFameCheckerFlavorText_Bruno4::
+	end
+gFameCheckerFlavorText_Bruno5::
+	end
+gFameCheckerFlavorText_Daisy0::
+	end
+gFameCheckerFlavorText_Daisy1::
+	end
+gFameCheckerFlavorText_Daisy2::
+	end
+gFameCheckerFlavorText_Daisy3::
+	end
+gFameCheckerFlavorText_Daisy4::
+	end
+gFameCheckerFlavorText_Daisy5::
+	end
+gFameCheckerFlavorText_Erika0::
+	end
+gFameCheckerFlavorText_Erika1::
+	end
+gFameCheckerFlavorText_Erika2::
+	end
+gFameCheckerFlavorText_Erika3::
+	end
+gFameCheckerFlavorText_Erika4::
+	end
+gFameCheckerFlavorText_Erika5::
+	end
+gFameCheckerFlavorText_Giovanni0::
+	end
+gFameCheckerFlavorText_Giovanni1::
+	end
+gFameCheckerFlavorText_Giovanni2::
+	end
+gFameCheckerFlavorText_Giovanni3::
+	end
+gFameCheckerFlavorText_Giovanni4::
+	end
+gFameCheckerFlavorText_Giovanni5::
+	end
+gFameCheckerFlavorText_Koga0::
+	end
+gFameCheckerFlavorText_Koga1::
+	end
+gFameCheckerFlavorText_Koga2::
+	end
+gFameCheckerFlavorText_Koga3::
+	end
+gFameCheckerFlavorText_Koga4::
+	end
+gFameCheckerFlavorText_Koga5::
+	end
+gFameCheckerFlavorText_Lance0::
+	end
+gFameCheckerFlavorText_Lance1::
+	end
+gFameCheckerFlavorText_Lance2::
+	end
+gFameCheckerFlavorText_Lance3::
+	end
+gFameCheckerFlavorText_Lance4::
+	end
+gFameCheckerFlavorText_Lance5::
+	end
+gFameCheckerFlavorText_Lorelei0::
+	end
+gFameCheckerFlavorText_Lorelei1::
+	end
+gFameCheckerFlavorText_Lorelei2::
+	end
+gFameCheckerFlavorText_Lorelei3::
+	end
+gFameCheckerFlavorText_Lorelei4::
+	end
+gFameCheckerFlavorText_Lorelei5::
+	end
+gFameCheckerFlavorText_LtSurge0::
+	end
+gFameCheckerFlavorText_LtSurge1::
+	end
+gFameCheckerFlavorText_LtSurge2::
+	end
+gFameCheckerFlavorText_LtSurge3::
+	end
+gFameCheckerFlavorText_LtSurge4::
+	end
+gFameCheckerFlavorText_LtSurge5::
+	end
+gFameCheckerFlavorText_Misty0::
+	end
+gFameCheckerFlavorText_Misty1::
+	end
+gFameCheckerFlavorText_Misty2::
+	end
+gFameCheckerFlavorText_Misty3::
+	end
+gFameCheckerFlavorText_Misty4::
+	end
+gFameCheckerFlavorText_Misty5::
+	end
+gFameCheckerFlavorText_MrFuji0::
+	end
+gFameCheckerFlavorText_MrFuji1::
+	end
+gFameCheckerFlavorText_MrFuji2::
+	end
+gFameCheckerFlavorText_MrFuji3::
+	end
+gFameCheckerFlavorText_MrFuji4::
+	end
+gFameCheckerFlavorText_MrFuji5::
+	end
+gFameCheckerFlavorText_ProfOak0::
+	end
+gFameCheckerFlavorText_ProfOak1::
+	end
+gFameCheckerFlavorText_ProfOak2::
+	end
+gFameCheckerFlavorText_ProfOak3::
+	end
+gFameCheckerFlavorText_ProfOak4::
+	end
+gFameCheckerFlavorText_ProfOak5::
+	end
+gFameCheckerFlavorText_Sabrina0::
+	end
+gFameCheckerFlavorText_Sabrina1::
+	end
+gFameCheckerFlavorText_Sabrina2::
+	end
+gFameCheckerFlavorText_Sabrina3::
+	end
+gFameCheckerFlavorText_Sabrina4::
+	end
+gFameCheckerFlavorText_Sabrina5::
+	end
+gFameCheckerPersonName_Agatha::
+	end
+gFameCheckerPersonName_Bill::
+	end
+gFameCheckerPersonName_Blaine::
+	end
+gFameCheckerPersonName_Brock::
+	end
+gFameCheckerPersonName_Bruno::
+	end
+gFameCheckerPersonName_Daisy::
+	end
+gFameCheckerPersonName_Erika::
+	end
+gFameCheckerPersonName_Giovanni::
+	end
+gFameCheckerPersonName_Koga::
+	end
+gFameCheckerPersonName_Lance::
+	end
+gFameCheckerPersonName_Lorelei::
+	end
+gFameCheckerPersonName_LtSurge::
+	end
+gFameCheckerPersonName_Misty::
+	end
+gFameCheckerPersonName_MrFuji::
+	end
+gFameCheckerPersonName_ProfOak::
+	end
+gFameCheckerPersonName_Sabrina::
+	end
+gFameCheckerPersonQuote_Agatha::
+	end
+gFameCheckerPersonQuote_Bill::
+	end
+gFameCheckerPersonQuote_Blaine::
+	end
+gFameCheckerPersonQuote_Brock::
+	end
+gFameCheckerPersonQuote_Bruno::
+	end
+gFameCheckerPersonQuote_Daisy::
+	end
+gFameCheckerPersonQuote_Erika::
+	end
+gFameCheckerPersonQuote_Giovanni::
+	end
+gFameCheckerPersonQuote_Koga::
+	end
+gFameCheckerPersonQuote_Lance::
+	end
+gFameCheckerPersonQuote_Lorelei::
+	end
+gFameCheckerPersonQuote_LtSurge::
+	end
+gFameCheckerPersonQuote_Misty::
+	end
+gFameCheckerPersonQuote_MrFuji::
+	end
+gFameCheckerPersonQuote_ProfOak::
+	end
+gFameCheckerPersonQuote_Sabrina::
+	end
+gNameChoice_Amanda::
+	end
+gNameChoice_Ash::
+	end
+gNameChoice_Cassie::
+	end
+gNameChoice_Fire::
+	end
+gNameChoice_Gary::
+	end
+gNameChoice_Geki::
+	end
+gNameChoice_Green::
+	end
+gNameChoice_Hillary::
+	end
+gNameChoice_Hiro::
+	end
+gNameChoice_Jak::
+	end
+gNameChoice_Janne::
+	end
+gNameChoice_Jodi::
+	end
+gNameChoice_Jon::
+	end
+gNameChoice_Jonn::
+	end
+gNameChoice_June::
+	end
+gNameChoice_Kamon::
+	end
+gNameChoice_Karl::
+	end
+gNameChoice_Kay::
+	end
+gNameChoice_Kaz::
+	end
+gNameChoice_Kene::
+	end
+gNameChoice_Kiko::
+	end
+gNameChoice_Leaf::
+	end
+gNameChoice_Makey::
+	end
+gNameChoice_Max::
+	end
+gNameChoice_Michi::
+	end
+gNameChoice_Mina::
+	end
+gNameChoice_Momo::
+	end
+gNameChoice_Norie::
+	end
+gNameChoice_Omi::
+	end
+gNameChoice_Oscar::
+	end
+gNameChoice_Paula::
+	end
+gNameChoice_Ralph::
+	end
+gNameChoice_Red::
+	end
+gNameChoice_Rey::
+	end
+gNameChoice_Roak::
+	end
+gNameChoice_Sai::
+	end
+gNameChoice_Seda::
+	end
+gNameChoice_Suzi::
+	end
+gNameChoice_Taylor::
+	end
+gNameChoice_Toru::
+	end
+gNameChoice_Tosh::
+	end
+gOtherText_NewName::
 	end
 
 @ ==== MOVEMENT (8) ====

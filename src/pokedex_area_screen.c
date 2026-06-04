@@ -38,11 +38,13 @@
 //   determined by the data for the corresponding MAPSEC in gRegionMapEntries.
 
 // Only maps in the following map groups have their encounters considered for the area screen.
-// Topaz teardown: the Hoenn TOWNS_AND_ROUTES / DUNGEONS / SPECIAL_AREA groups are deleted;
-// only the FRLG group aliases remain.
-#define MAP_GROUP_TOWNS_AND_ROUTES_FRLG MAP_GROUP(MAP_PALLET_TOWN)
-#define MAP_GROUP_DUNGEONS_FRLG MAP_GROUP(MAP_VIRIDIAN_FOREST)
-#define MAP_GROUP_SPECIAL_AREA_FRLG MAP_GROUP(MAP_NAVEL_ROCK_EXTERIOR_FRLG)
+// Topaz teardown: the Hoenn AND FRLG/Kanto map groups are now deleted, so these aliases
+// no longer map to a real group. They are repointed to distinct unused-group sentinels so
+// the (now dead) area-screen switch cases keep distinct labels without dangling map refs or
+// duplicate-case errors. The cases can never match a live map group.
+#define MAP_GROUP_TOWNS_AND_ROUTES_FRLG 0xF0
+#define MAP_GROUP_DUNGEONS_FRLG 0xF1
+#define MAP_GROUP_SPECIAL_AREA_FRLG 0xF2
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20

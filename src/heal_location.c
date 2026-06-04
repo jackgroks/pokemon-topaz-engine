@@ -67,11 +67,8 @@ static bool32 IsLastHealLocation(u32 healLocation)
 
 bool32 IsLastHealLocationPlayerHouse()
 {
-    // Hoenn Littleroot player-house heal locations were removed in the gen3-story
-    // teardown; only the FRLG player home (Pallet Town) remains.
-    if (IsLastHealLocation(HEAL_LOCATION_PALLET_TOWN))
-        return TRUE;
-
+    // Topaz teardown: both the Hoenn (Littleroot) and the FRLG (Pallet Town)
+    // player-house heal locations have been removed, so none remains.
     return FALSE;
 }
 

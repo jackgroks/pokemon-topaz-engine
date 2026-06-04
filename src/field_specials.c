@@ -3367,10 +3367,10 @@ static void ChangeDeoxysRockLevel(u8 rockLevel)
 
     CreateTask(WaitForDeoxysRockMovement, 8);
     gFieldEffectArguments[0] = LOCALID_BIRTH_ISLAND_EXTERIOR_ROCK;
-    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG))
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED))
     {
-        gFieldEffectArguments[1] = MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG);
-        gFieldEffectArguments[2] = MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG);
+        gFieldEffectArguments[1] = MAP_NUM(MAP_UNDEFINED);
+        gFieldEffectArguments[2] = MAP_GROUP(MAP_UNDEFINED);
     }
     else
     {
@@ -3404,7 +3404,7 @@ void IncrementBirthIslandRockStepCount(void)
 {
     u16 stepCount = VarGet(VAR_DEOXYS_ROCK_STEP_COUNT);
     if ((gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED))
-     || (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG)))
+     || (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)))
     {
         if (++stepCount > 99)
             VarSet(VAR_DEOXYS_ROCK_STEP_COUNT, 0);
@@ -5004,95 +5004,9 @@ static const u8 sElevatorWindowAnimDuration[] = {
 void GetElevatorFloor(void)
 {
     u16 floor = 4;
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_SILPH_CO_1F):
-            floor = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_2F):
-            floor = 5;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_3F):
-            floor = 6;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_4F):
-            floor = 7;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_5F):
-            floor = 8;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_6F):
-            floor = 9;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_7F):
-            floor = 10;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_8F):
-            floor = 11;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_9F):
-            floor = 12;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_10F):
-            floor = 13;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_11F):
-            floor = 14;
-            break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B1F):
-            floor = 3;
-            break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B2F):
-            floor = 2;
-            break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B4F):
-            floor = 0;
-            break;
-        }
-    }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_1F))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_1F):
-            floor = 4;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_2F):
-            floor = 5;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_3F):
-            floor = 6;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_4F):
-            floor = 7;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_5F):
-            floor = 8;
-            break;
-        }
-    }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_1F))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_TRAINER_TOWER_1F):
-        case MAP_NUM(MAP_TRAINER_TOWER_2F):
-        case MAP_NUM(MAP_TRAINER_TOWER_3F):
-        case MAP_NUM(MAP_TRAINER_TOWER_4F):
-        case MAP_NUM(MAP_TRAINER_TOWER_5F):
-        case MAP_NUM(MAP_TRAINER_TOWER_6F):
-        case MAP_NUM(MAP_TRAINER_TOWER_7F):
-        case MAP_NUM(MAP_TRAINER_TOWER_8F):
-        case MAP_NUM(MAP_TRAINER_TOWER_ROOF):
-            floor = 15;
-            break;
-        case MAP_NUM(MAP_TRAINER_TOWER_LOBBY):
-            floor = 3;
-            break;
-        }
-    }
+    // Topaz FRLG teardown: every elevator map (Silph Co / Rocket Hideout / Celadon
+    // Dept Store / Trainer Tower, all Kanto) is deleted, so the per-map floor lookup
+    // is dead. Keep the default floor.
     VarSet(VAR_ELEVATOR_FLOOR, floor);
 }
 
@@ -5101,116 +5015,8 @@ u16 InitElevatorFloorSelectMenuPos(void)
     sElevatorScroll = 0;
     sElevatorCursorPos = 0;
 
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_SILPH_CO_11F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 0;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_10F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 1;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_9F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 2;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_8F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 3;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_7F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_6F):
-            sElevatorScroll = 1;
-            sElevatorCursorPos = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_5F):
-            sElevatorScroll = 2;
-            sElevatorCursorPos = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_4F):
-            sElevatorScroll = 3;
-            sElevatorCursorPos = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_3F):
-            sElevatorScroll = 4;
-            sElevatorCursorPos = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_2F):
-            sElevatorScroll = 5;
-            sElevatorCursorPos = 4;
-            break;
-        case MAP_NUM(MAP_SILPH_CO_1F):
-            sElevatorScroll = 5;
-            sElevatorCursorPos = 5;
-            break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B1F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 0;
-            break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B2F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 1;
-            break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B4F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 2;
-            break;
-        }
-    }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_1F))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_5F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 0;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_4F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 1;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_3F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 2;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_2F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 3;
-            break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_1F):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 4;
-            break;
-        }
-    }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_1F))
-    {
-        switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
-        {
-        case MAP_NUM(MAP_TRAINER_TOWER_1F):
-        case MAP_NUM(MAP_TRAINER_TOWER_2F):
-        case MAP_NUM(MAP_TRAINER_TOWER_3F):
-        case MAP_NUM(MAP_TRAINER_TOWER_4F):
-        case MAP_NUM(MAP_TRAINER_TOWER_5F):
-        case MAP_NUM(MAP_TRAINER_TOWER_6F):
-        case MAP_NUM(MAP_TRAINER_TOWER_7F):
-        case MAP_NUM(MAP_TRAINER_TOWER_8F):
-        case MAP_NUM(MAP_TRAINER_TOWER_ROOF):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 0;
-            break;
-        case MAP_NUM(MAP_TRAINER_TOWER_LOBBY):
-            sElevatorScroll = 0;
-            sElevatorCursorPos = 1;
-            break;
-        }
-    }
+    // Topaz FRLG teardown: the elevator maps are deleted, so the per-map menu
+    // position lookup is dead.
     return sElevatorCursorPos;
 }
 
@@ -5338,7 +5144,7 @@ void ForcePlayerOntoBike(void)
 
 bool8 IsPlayerNotInTrainerTowerLobby(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_LOBBY) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRAINER_TOWER_LOBBY))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
         return FALSE;
     else
         return TRUE;
@@ -5419,7 +5225,7 @@ void DoPokemonLeagueLightingEffect(void)
     }
     else
     {
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
         {
             data[0] = sChampionRoomLightingTimers[0];
             data[2] = 8;
@@ -5448,7 +5254,7 @@ static void Task_RunPokemonLeagueLightingEffect(u8 taskId)
         if (++data[1] == data[2])
             data[1] = 0;
 
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
         {
             data[0] = sChampionRoomLightingTimers[data[1]];
             LoadPalette(sChampionRoomLightingPalettes[data[1]], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -5466,7 +5272,7 @@ static void Task_CancelPokemonLeagueLightingEffect(u8 taskId)
 {
     if (FlagGet(FLAG_TEMP_4) != FALSE)
     {
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED))
             LoadPalette(sChampionRoomLightingPalettes[8], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
         else
             LoadPalette(sEliteFourLightingPalettes[11], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -5635,8 +5441,8 @@ static void Task_EndScreenShake(u8 taskId)
 bool8 CutMoveRuinValleyCheck(void)
 {
     if (FlagGet(FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE) != TRUE
-     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SIX_ISLAND_RUIN_VALLEY)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SIX_ISLAND_RUIN_VALLEY)
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDEFINED)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNDEFINED)
      && gSaveBlock1Ptr->pos.x == 24
      && gSaveBlock1Ptr->pos.y == 25
      && GetPlayerFacingDirection() == DIR_NORTH
