@@ -1267,6 +1267,16 @@ static void Intro_WaitForShinyAnimAndHealthbox(enum BattlerId battler)
 {
     bool8 healthboxAnimDone = FALSE;
 
+    // Player-controlled partner: both player-side flanks run this completion on the
+    // player controller, so each flank must end its intro independently. Vanilla cross-
+    // waits on (and then resets) BATTLE_PARTNER's finishedShinyMonAnim; with two player-
+    // side flanks here, whichever finishes first resets the other's flag, so the second
+    // flank's wait can never be satisfied and the intro deadlocks (no turn ever starts).
+    // Dormant in normal play: IsPlayerControlledPartner is only true in the co-op battles.
+    bool32 independentFlank = IsPlayerControlledPartner(gPartnerTrainerId)
+                           && IsOnPlayerSide(battler)
+                           && (gBattleTypeFlags & BATTLE_TYPE_MULTI);
+
     // Check if healthbox has finished sliding in
     if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
@@ -1282,13 +1292,16 @@ static void Intro_WaitForShinyAnimAndHealthbox(enum BattlerId battler)
 
     // If healthbox and shiny anim are done
     if (healthboxAnimDone && gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim
-        && gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].finishedShinyMonAnim)
+        && (independentFlank || gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].finishedShinyMonAnim))
     {
         // Reset shiny anim (even if it didn't occur)
         gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim = FALSE;
         gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim = FALSE;
-        gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].triedShinyMonAnim = FALSE;
-        gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].finishedShinyMonAnim = FALSE;
+        if (!independentFlank)
+        {
+            gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].triedShinyMonAnim = FALSE;
+            gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].finishedShinyMonAnim = FALSE;
+        }
         FreeShinyStars();
 
         HandleLowHpMusicChange(GetBattlerMon(battler), battler);
