@@ -7604,7 +7604,16 @@ static bool8 TrySwitchInPokemon(void)
 
 void BufferBattlePartyCurrentOrder(void)
 {
-    BufferBattlePartyOrder(gBattlePartyCurrentOrder, GetPlayerFlankId());
+    u8 flankId = GetPlayerFlankId();
+    // Player-controlled partner: when the partner battler (the player's right flank)
+    // opens the party menu, build its own flank's order so it shows the partner's mons
+    // rather than the player's left-flank order. Half-teams only; full-teams (12v12) use
+    // a fixed order (see BufferBattlePartyOrder) pending the 1.16 multi-party mapping.
+    // Dormant in normal play: IsPlayerControlledPartner is only true in the co-op battles.
+    if (IsPlayerControlledPartner(gPartnerTrainerId)
+        && gBattlerInMenuId == GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT))
+        flankId = 1;
+    BufferBattlePartyOrder(gBattlePartyCurrentOrder, flankId);
 }
 
 static void BufferBattlePartyOrder(u8 *partyBattleOrder, u8 flankId)
