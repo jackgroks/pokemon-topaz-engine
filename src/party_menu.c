@@ -1399,9 +1399,21 @@ static u8 GetPartyBoxPaletteFlags(u8 slot, u8 animNum)
     return palFlags;
 }
 
+// TRUE when the player-controlled partner is operating its OWN full party in the party
+// menu (12v12): the partner battler (player's right flank) opened the menu under the
+// MULTI_FULL_PARTNER layout. Distinguishes the partner's active switch from the player
+// merely cycling (L/R) to view the ally's team during the player's own switch.
+static bool32 IsPlayerControlledPartnerFullPartySwitch(void)
+{
+    return gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER
+        && IsPlayerControlledPartner(gPartnerTrainerId)
+        && gBattlerInMenuId == GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
+}
+
 static bool8 PartyBoxPal_ParnterOrDisqualifiedInArena(u8 slot)
 {
-    if (gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER || gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_SHOWCASE_PARTNER)
+    if ((gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER || gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_SHOWCASE_PARTNER)
+        && !IsPlayerControlledPartnerFullPartySwitch())
         return TRUE;
 
     if (gPartyMenu.layout == PARTY_LAYOUT_MULTI && (slot == 1 || slot == 4 || slot == 5))
@@ -7473,7 +7485,15 @@ static u8 GetPartyLayoutFromBattleType(void)
     if (IsMultiBattle() == TRUE && !AreMultiPartiesFullTeams())
         return PARTY_LAYOUT_MULTI;
     if (IsMultiBattle() == TRUE && AreMultiPartiesFullTeams())
+    {
+        // Player-controlled partner (12v12 full teams): when the partner battler opens the
+        // menu, draw its own full party (gParties[B_TRAINER_PARTNER]) instead of the player's.
+        // Half-teams use the interleaved PARTY_LAYOUT_MULTI handled via BufferBattlePartyOrder.
+        if (IsPlayerControlledPartner(gPartnerTrainerId)
+            && gBattlerInMenuId == GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT))
+            return PARTY_LAYOUT_MULTI_FULL_PARTNER;
         return PARTY_LAYOUT_MULTI_FULL;
+    }
     if (!IsDoubleBattle() || gPartiesCount[B_TRAINER_PLAYER] == 1) // Draw the single layout in a double battle where the player has only one Pokémon.
         return PARTY_LAYOUT_SINGLE;
     return PARTY_LAYOUT_DOUBLE;
@@ -7508,7 +7528,7 @@ static u8 GetPartyMenuActionsTypeInBattle(struct Pokemon *mon)
 {
     if (GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES) != SPECIES_NONE
      && GetMonData(mon, MON_DATA_IS_EGG) == FALSE
-     && gPartyMenu.layout != PARTY_LAYOUT_MULTI_FULL_PARTNER)
+     && (gPartyMenu.layout != PARTY_LAYOUT_MULTI_FULL_PARTNER || IsPlayerControlledPartnerFullPartySwitch()))
     {
         if (gPartyMenu.action == PARTY_ACTION_SEND_OUT)
             return ACTIONS_SEND_OUT;
