@@ -58,6 +58,7 @@
 #include "constants/battle_move_effects.h"
 #include "constants/battle_string_ids.h"
 #include "constants/battle_partner.h"
+#include "constants/opponents.h" // IsPlayerControlledPartner() expands TRAINER_PARTNER()
 #include "constants/items.h"
 #include "constants/item_effects.h"
 #include "constants/moves.h"
@@ -5204,7 +5205,12 @@ static void Cmd_openpartyscreen(void)
 
     if (cmd->battler == BS_FAINTED_MULTIPLE_1)
     {
-        if ((gBattleTypeFlags & BATTLE_TYPE_MULTI) || !(IsDoubleBattle()))
+        // Player-controlled partner: the player side runs both flanks on the player
+        // controller (like a normal double battle), not as separate link players. Route it
+        // through the double-battle faint path so the two replacement menus serialize (and
+        // the 2nd menu receives the 1st's pick as a constraint), instead of both firing at
+        // once on one controller -> the "same slot" bleed. Dormant outside the co-op battles.
+        if (((gBattleTypeFlags & BATTLE_TYPE_MULTI) && !IsPlayerControlledPartner(gPartnerTrainerId)) || !(IsDoubleBattle()))
         {
             for (battler = 0; battler < gBattlersCount; battler++)
             {
@@ -5295,7 +5301,10 @@ static void Cmd_openpartyscreen(void)
     }
     else if (cmd->battler == BS_FAINTED_MULTIPLE_2)
     {
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        // See BS_FAINTED_MULTIPLE_1: route the player-controlled-partner co-op through the
+        // double-battle path here too, so the partner flank's replacement is the serialized
+        // 2nd menu rather than being auto-resolved by the multi (link) no-op branch.
+        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) || IsPlayerControlledPartner(gPartnerTrainerId))
         {
             if (IsDoubleBattle())
             {
