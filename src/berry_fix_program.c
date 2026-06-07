@@ -37,7 +37,7 @@ static void BerryFix_HideScene(void);
 
 static const u8 sText_BerryProgramUpdate[] = _("Berry Program Update");
 static const u8 sText_RubySapphire[] = _("Ruby/Sapphire");
-static const u8 sText_Emerald[] = _("Emerald");
+static const u8 sText_Topaz[] = _("Topaz");
 static const u8 sText_BerryProgramWillBeUpdatedPressA[] = _("The Berry Program on your POKéMON\n"
                                                             "Ruby/Sapphire Game Pak will be updated.\n"
                                                             "{COLOR RED}{SHADOW LIGHT_RED}Press the A Button.");
@@ -305,9 +305,9 @@ static void BerryFix_GpuSet(void)
     FillWindowPixelBuffer(WIN_TURN_OFF_TITLE, PIXEL_FILL(0));
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(10));
 
-    width = GetStringWidth(FONT_SMALL, sText_Emerald, 0);
+    width = GetStringWidth(FONT_SMALL, sText_Topaz, 0);
     left = (120 - width) / 2;
-    AddTextPrinterParameterized3(WIN_GAME_NAMES, FONT_SMALL, left, 3, sGameTitleTextColors, TEXT_SKIP_DRAW, sText_Emerald);
+    AddTextPrinterParameterized3(WIN_GAME_NAMES, FONT_SMALL, left, 3, sGameTitleTextColors, TEXT_SKIP_DRAW, sText_Topaz);
 
     width = GetStringWidth(FONT_SMALL, sText_RubySapphire, 0);
     left = (120 - width) / 2 + 120;
