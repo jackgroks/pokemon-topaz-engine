@@ -1,3 +1,10 @@
+// Sword & Shield Summary Screen
+// Ported into Pokemon Topaz from montmoguri's `swsh_summary_screen` branch
+// (https://github.com/montmoguri/pokeemerald-expansion), snapshotted onto RHH
+// pokeemerald-expansion 1.16.0. Heavily based on RavePossum's BW Summary Screen.
+// Credits: montmoguri, RavePossum, Vexx, Buffelsaft, Dizzyegg, Zeturic,
+// Greenphx9, Skeli, Zatsu. Built on RHH's pokeemerald-expansion (RHH / Rom
+// Hacking Hideout).
 #include "global.h"
 #include "main.h"
 #include "battle.h"
