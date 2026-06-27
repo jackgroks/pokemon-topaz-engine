@@ -66,3 +66,7 @@ tools/aif2pcm/aif2pcm
 *.smolTM
 __pycache__
 .map_version
+
+# KecleoCanvas tool scratch (palette tool workspaces + slot templates)
+graphics/.workspaces/
+graphics/.Palette_slot_templates/
